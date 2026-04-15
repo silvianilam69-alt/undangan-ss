@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Undangan</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: #f8f5f2;
+      text-align: center;
+      color: #333;
+    }
+
+    .container {
+      padding: 40px 20px;
+    }
+
+    h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-weight: normal;
+      color: #777;
+    }
+
+    .box {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      max-width: 400px;
+      margin: 30px auto;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      margin-top: 15px;
+      background: #c8a97e;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+    }
+
+    .countdown {
+      font-size: 20px;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h2>Undangan Lamaran</h2>
+  <h1>Silvia & Sendy</h1>
+
+  <div class="box">
+    <p>Dengan penuh kebahagiaan, kami mengundang Anda untuk hadir dalam acara kami</p>
+
+    <p><b>Hari/Tanggal:</b><br> Sabtu, 10 Mei 2026</p>
+    <p><b>Waktu:</b><br> 10.00 WIB</p>
+    <p><b>Tempat:</b><br> Sidoarjo</p>
+
+    <div class="countdown" id="countdown"></div>
+
+    <a class="btn" href="https://maps.google.com" target="_blank">Lihat Lokasi</a>
+  </div>
+
+</div>
+
+<script>
+  // GANTI TANGGAL DI SINI
+  const eventDate = new Date("April 19, 2026 10:00:00").getTime();
+
+  const countdown = setInterval(function() {
+    const now = new Date().getTime();
+    const distance = eventDate - now;
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+
+    document.getElementById("countdown").innerHTML =
+      days + " hari " + hours + " jam lagi";
+
+    if (distance < 0) {
+      clearInterval(countdown);
+      document.getElementById("countdown").innerHTML = "Acara sedang berlangsung";
+    }
+  }, 1000);
+</script>
+
+</body>
+</html>
